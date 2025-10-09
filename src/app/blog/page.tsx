@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 /*NEED TO UPDATE SITEMAP XML TO CONTAIN BLOG POSTS */
 
-//create contenful client
+//create contenful client - update test
 /* https://www.contentful.com/blog/build-blog-next-js-tailwind-css-contentful/ */
 
 const client = createClient({
