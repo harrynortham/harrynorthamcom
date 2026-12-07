@@ -76,6 +76,39 @@ export function getPost(slug: string): Post | null {
     return getAllPosts().find((p) => p.slug === slug) ?? null
 }
 
+export function tagSlug(tag: string) {
+    return tag.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+}
+
+// Every tag with how many posts use it, most used first.
+export function getAllTags(): { tag: string; slug: string; count: number }[] {
+    const map = new Map<string, { tag: string; slug: string; count: number }>()
+    for (const p of getAllPosts()) {
+        for (const tag of p.tags) {
+            const slug = tagSlug(tag)
+            const entry = map.get(slug) ?? { tag, slug, count: 0 }
+            entry.count++
+            map.set(slug, entry)
+        }
+    }
+    return [...map.values()].sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag))
+}
+
+export function getPostsByTag(slug: string): Post[] {
+    return getAllPosts().filter((p) => p.tags.some((t) => tagSlug(t) === slug))
+}
+
+// Posts that share the most tags with this one (newest first as a tie-break).
+export function getRelatedPosts(post: Post, limit = 3): Post[] {
+    const tags = new Set(post.tags.map(tagSlug))
+    return getAllPosts()
+        .filter((p) => p.slug !== post.slug)
+        .map((p, i) => ({ p, score: p.tags.filter((t) => tags.has(tagSlug(t))).length, i }))
+        .sort((a, b) => b.score - a.score || a.i - b.i)
+        .slice(0, limit)
+        .map((x) => x.p)
+}
+
 export function renderMarkdown(md: string): string {
     return marked.parse(md, { async: false, gfm: true })
 }

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllPosts } from "@/lib/blog";
+import { getAllPosts, getAllTags } from "@/lib/blog";
 
 const DOMAIN = "https://www.harrynortham.com";
 
@@ -18,5 +18,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${DOMAIN}/contact`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.5 },
   ];
 
-  return [...staticUrls, ...blogPostUrls];
+  const tagUrls: MetadataRoute.Sitemap = getAllTags().map((t) => ({
+    url: `${DOMAIN}/blog/tag/${t.slug}`,
+    changeFrequency: "weekly",
+    priority: 0.4,
+  }));
+
+  return [...staticUrls, ...blogPostUrls, ...tagUrls];
 }

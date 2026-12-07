@@ -1,18 +1,37 @@
 "use client"
 
-import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
-import { z } from "zod"
-import { useEffect, useState, type CSSProperties } from "react"
+import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { submitContactForm } from "@/lib/contact-action"
+import type { ContactValues as Values } from "@/lib/contact-schema"
 
-// Same rules as the server action, so anything that passes here is accepted.
-const formSchema = z.object({
-    name: z.string().min(2, { message: "Name must be at least 2 characters." }),
-    email: z.string().email({ message: "Please enter a valid email address." }),
-    message: z.string().min(30, { message: "Message must be at least 30 characters." }),
-})
-type Values = z.infer<typeof formSchema>
+// Quick checks in the browser, matching the server's rules in lib/contact-schema.ts.
+// (The server re-checks everything; doing it this way keeps the zod library out of the page.)
+const rules = {
+    name: {
+        validate: (v: string) => {
+            const t = v.trim()
+            if (t.length < 2) return "Name must be at least 2 characters."
+            if (t.length > 100) return "Name must be 100 characters or fewer."
+            return true
+        },
+    },
+    email: {
+        validate: (v: string) => {
+            const t = v.trim()
+            if (t.length > 254) return "Email address is too long."
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t) || "Please enter a valid email address."
+        },
+    },
+    message: {
+        validate: (v: string) => {
+            const t = v.trim()
+            if (t.length < 30) return "Message must be at least 30 characters."
+            if (t.length > 5000) return "Message must be 5,000 characters or fewer."
+            return true
+        },
+    },
+}
 
 // Colours come from the theme's CSS variables (set by SiteShell).
 const FG = "var(--rd-fg)"
@@ -23,8 +42,10 @@ export default function HomeContactForm({ prefill, idPrefix = "hc" }: { prefill?
     const [sending, setSending] = useState(false)
     const [error, setError] = useState<string | null>(null)
     const [sent, setSent] = useState(false)
+    const honeypot = useRef<HTMLInputElement>(null)  // hidden field only bots fill in
+    const startedAt = useRef(0)                      // when the form appeared, for the speed check
+    useEffect(() => { startedAt.current = Date.now() }, [sent])
     const { register, handleSubmit, reset, setValue, setFocus, formState: { errors } } = useForm<Values>({
-        resolver: zodResolver(formSchema),
         defaultValues: { name: "", email: "", message: "" },
     })
 
@@ -40,7 +61,11 @@ export default function HomeContactForm({ prefill, idPrefix = "hc" }: { prefill?
         setSending(true)
         setError(null)
         try {
-            const result = await submitContactForm(values)
+            const result = await submitContactForm({
+                ...values,
+                website: honeypot.current?.value ?? "",
+                elapsedMs: Date.now() - startedAt.current,
+            })
             if (result?.success) {
                 reset()
                 setSent(true)
@@ -71,21 +96,26 @@ export default function HomeContactForm({ prefill, idPrefix = "hc" }: { prefill?
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} noValidate style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+            {/* Honeypot: invisible to people and screen readers. Bots fill it in and get ignored. */}
+            <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+                <label htmlFor={`${idPrefix}-website`}>Leave this empty</label>
+                <input id={`${idPrefix}-website`} ref={honeypot} name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+            </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 18 }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                     <label htmlFor={`${idPrefix}-name`} style={label}>Name</label>
-                    <input id={`${idPrefix}-name`} autoComplete="name" aria-invalid={!!errors.name} {...register("name")} style={field} />
+                    <input id={`${idPrefix}-name`} autoComplete="name" aria-invalid={!!errors.name} {...register("name", rules.name)} style={field} />
                     {errors.name && <span role="alert" style={err}>⚠ {errors.name.message}</span>}
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                     <label htmlFor={`${idPrefix}-email`} style={label}>Email</label>
-                    <input id={`${idPrefix}-email`} type="email" autoComplete="email" aria-invalid={!!errors.email} {...register("email")} style={field} />
+                    <input id={`${idPrefix}-email`} type="email" autoComplete="email" aria-invalid={!!errors.email} {...register("email", rules.email)} style={field} />
                     {errors.email && <span role="alert" style={err}>⚠ {errors.email.message}</span>}
                 </div>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 <label htmlFor={`${idPrefix}-message`} style={label}>Message</label>
-                <textarea id={`${idPrefix}-message`} rows={6} aria-invalid={!!errors.message} {...register("message")} style={{ ...field, resize: "vertical" }} />
+                <textarea id={`${idPrefix}-message`} rows={6} aria-invalid={!!errors.message} {...register("message", rules.message)} style={{ ...field, resize: "vertical" }} />
                 {errors.message && <span role="alert" style={err}>⚠ {errors.message.message}</span>}
             </div>
             {error && <div role="alert" style={{ ...err, border: `2px solid ${FG}`, borderRadius: 12, padding: "12px 16px" }}>⚠ {error}</div>}

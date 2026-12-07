@@ -3,8 +3,10 @@ import Link from "next/link"
 import Image from "next/image"
 import { notFound } from "next/navigation"
 import { wrap, MONO_FONT } from "@/components/home/styles"
-import { formatDate, getAllPosts, getPost, renderMarkdown } from "@/lib/blog"
-import { blogPostingSchema, pageMetadata } from "@/lib/seo"
+import { formatDate, getAllPosts, getPost, getRelatedPosts, renderMarkdown, tagSlug } from "@/lib/blog"
+import { PostGrid, TagLinks } from "@/components/home/PostCard"
+import SharePost from "@/components/home/SharePost"
+import { blogPostingSchema, pageMetadata, SITE_URL } from "@/lib/seo"
 import JsonLd from "@/components/JsonLd"
 
 type PageProps = { params: Promise<{ slug: string }> }
@@ -31,10 +33,7 @@ export default async function BlogPost({ params }: PageProps) {
     const post = getPost((await params).slug)
     if (!post) notFound()
 
-    const all = getAllPosts()
-    const i = all.findIndex((p) => p.slug === post.slug)
-    const newer = i > 0 ? all[i - 1] : null
-    const older = i < all.length - 1 ? all[i + 1] : null
+    const related = getRelatedPosts(post, 3)
 
     return (
         <article>
@@ -48,13 +47,13 @@ export default async function BlogPost({ params }: PageProps) {
                     <span aria-hidden="true">·</span>
                     <span>{post.readingMinutes} min read</span>
                     {post.draft && <span style={{ background: "var(--rd-accent)", color: "var(--rd-on-accent)", padding: "0 8px", borderRadius: 6 }}>DRAFT</span>}
-                    {post.tags.map((t) => <span key={t} style={{ border: "2px solid var(--rd-fg)", borderRadius: 999, padding: "2px 10px", fontSize: 12 }}>{t}</span>)}
                 </div>
+                <TagLinks tags={post.tags.map((t) => ({ tag: t, slug: tagSlug(t) }))} label="Post tags" />
             </header>
 
             {post.image && (
                 <div style={{ ...wrap, maxWidth: 1100, paddingBottom: 48 }}>
-                    <Image src={post.image} alt={post.imageAlt || ""} width={1100} height={620} unoptimized priority style={{ width: "100%", height: "auto", maxHeight: 560, objectFit: "cover", border: "2px solid var(--rd-fg)", borderRadius: 28, boxShadow: "10px 10px 0 var(--rd-fg)" }} />
+                    <Image src={post.image} alt={post.imageAlt || ""} width={1100} height={620} sizes="(max-width: 1100px) 100vw, 1100px" priority style={{ width: "100%", height: "auto", maxHeight: 560, objectFit: "cover", border: "2px solid var(--rd-fg)", borderRadius: 28, boxShadow: "10px 10px 0 var(--rd-fg)" }} />
                     {post.imageCredit && (
                         <p style={{ margin: "20px 0 0", fontFamily: MONO_FONT, fontSize: 12 }}>
                             Photo: {post.imageCreditUrl ? <a href={post.imageCreditUrl} target="_blank" rel="noopener">{post.imageCredit}</a> : post.imageCredit}
@@ -63,25 +62,16 @@ export default async function BlogPost({ params }: PageProps) {
                 </div>
             )}
 
-            <div style={{ ...wrap, maxWidth: 760, paddingBottom: 80 }}>
+            <div style={{ ...wrap, maxWidth: 760, paddingBottom: 80, display: "flex", flexDirection: "column", gap: 56 }}>
                 <div className="rd-prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(post.content) }} />
+                <SharePost url={`${SITE_URL}/blog/${post.slug}`} title={post.title} />
             </div>
 
-            {(newer || older) && (
-                <nav aria-label="More posts" style={{ ...wrap, maxWidth: 960, paddingBottom: 80, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 20 }}>
-                    {older && (
-                        <Link href={`/blog/${older.slug}`} className="rd-lift" style={{ textDecoration: "none", border: "2px solid var(--rd-fg)", borderRadius: 20, padding: 24, boxShadow: "6px 6px 0 var(--rd-fg)", display: "flex", flexDirection: "column", gap: 8 }}>
-                            <span style={{ fontFamily: MONO_FONT, fontSize: 12 }}>← OLDER</span>
-                            <span style={{ fontFamily: "var(--rd-display)", fontWeight: 800, fontSize: 22 }}>{older.title}</span>
-                        </Link>
-                    )}
-                    {newer && (
-                        <Link href={`/blog/${newer.slug}`} className="rd-lift" style={{ textDecoration: "none", border: "2px solid var(--rd-fg)", borderRadius: 20, padding: 24, boxShadow: "6px 6px 0 var(--rd-fg)", display: "flex", flexDirection: "column", gap: 8, textAlign: "right" }}>
-                            <span style={{ fontFamily: MONO_FONT, fontSize: 12 }}>NEWER →</span>
-                            <span style={{ fontFamily: "var(--rd-display)", fontWeight: 800, fontSize: 22 }}>{newer.title}</span>
-                        </Link>
-                    )}
-                </nav>
+            {related.length > 0 && (
+                <section aria-labelledby="keep-reading" style={{ ...wrap, paddingBottom: 100, display: "flex", flexDirection: "column", gap: 28 }}>
+                    <h2 id="keep-reading" style={{ margin: 0, fontFamily: "var(--rd-display)", fontWeight: 800, fontSize: "clamp(32px, 4vw, 52px)", letterSpacing: "-0.03em", lineHeight: 1 }}>Keep reading</h2>
+                    <PostGrid posts={related} />
+                </section>
             )}
         </article>
     )

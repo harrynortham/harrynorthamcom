@@ -1,17 +1,7 @@
 import type { Metadata } from "next"
-import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google"
-import { Roboto } from 'next/font/google'
-import Header from "@/components/Header"
-import Footer from "@/components/Footer"
-import SiteChrome from "@/components/SiteChrome"
-import { HOME_DESCRIPTION, HOME_TITLE, NAME, OG_IMAGE, SITE_URL, X_HANDLE } from "@/lib/seo"
+import ConsentManager from "@/components/ConsentManager"
+import { HOME_DESCRIPTION, HOME_TITLE, NAME, OG_IMAGE, RSS_ALTERNATE, SITE_URL, X_HANDLE } from "@/lib/seo"
 import "./globals.css"
-
-const roboto = Roboto({
-  weight: '400',
-  subsets: ['latin'],
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -25,6 +15,7 @@ export const metadata: Metadata = {
   creator: NAME,
   openGraph: { type: "website", siteName: NAME, locale: "en_GB", images: [OG_IMAGE] },
   twitter: { card: "summary_large_image", creator: X_HANDLE, site: X_HANDLE, images: [OG_IMAGE.url] },
+  alternates: { types: RSS_ALTERNATE },
   icons: {
     apple: '/apple-touch-icon.png',
     icon: [
@@ -33,7 +24,6 @@ export const metadata: Metadata = {
       { url: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },
     ],
   },
-
 };
 
 export default function RootLayout({
@@ -43,15 +33,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-GB">
-      <GoogleTagManager gtmId="GTM-KCZFGG4V" />
-      <body className={`${roboto.className} flex flex-col min-h-dvh `}>
-
-        <SiteChrome><Header /></SiteChrome>
+      <body style={{ display: "flex", flexDirection: "column", minHeight: "100dvh" }}>
         {children}
-        <SiteChrome><Footer /></SiteChrome>
+        {/* Google Tag Manager and Analytics only load after the visitor accepts cookies */}
+        <ConsentManager gtmId="GTM-KCZFGG4V" gaId="G-BFZBM0LK5M" />
       </body>
-      <GoogleAnalytics gaId="G-BFZBM0LK5M" />
     </html>
   )
 }
-

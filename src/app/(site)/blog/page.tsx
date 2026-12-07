@@ -1,9 +1,10 @@
-import { pageMetadata } from "@/lib/seo"
 import Link from "next/link"
 import Image from "next/image"
 import DropTitle from "@/components/home/DropTitle"
+import { PostGrid, PostMeta, TagLinks } from "@/components/home/PostCard"
 import { wrap, h2Style, MONO_FONT } from "@/components/home/styles"
-import { formatDate, getAllPosts, type Post } from "@/lib/blog"
+import { getAllPosts, getAllTags } from "@/lib/blog"
+import { pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata({
     title: "Blog",
@@ -11,30 +12,11 @@ export const metadata = pageMetadata({
     path: "/blog",
 })
 
-function Meta({ post }: { post: Post }) {
-    return (
-        <span style={{ fontFamily: MONO_FONT, fontSize: 13, display: "flex", flexWrap: "wrap", gap: 12 }}>
-            <span>{formatDate(post.date)}</span>
-            <span aria-hidden="true">·</span>
-            <span>{post.readingMinutes} min read</span>
-            {post.draft && <span style={{ background: "var(--rd-accent)", color: "var(--rd-on-accent)", padding: "0 8px", borderRadius: 6 }}>DRAFT</span>}
-        </span>
-    )
-}
-
-function Tags({ tags }: { tags: string[] }) {
-    if (!tags.length) return null
-    return (
-        <span style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-            {tags.map((t) => <span key={t} style={{ fontFamily: MONO_FONT, fontSize: 12, border: "2px solid var(--rd-fg)", borderRadius: 999, padding: "4px 10px" }}>{t}</span>)}
-        </span>
-    )
-}
-
 // Built once at deploy time from the Markdown files in /content/blog.
 export default function Blog() {
     const all = getAllPosts()
     const [featured, ...rest] = all
+    const tags = getAllTags()
 
     return (
         <>
@@ -44,6 +26,13 @@ export default function Blog() {
                 <p style={{ margin: 0, fontSize: "clamp(19px, 2vw, 24px)", lineHeight: 1.5, maxWidth: "40ch", fontWeight: 500 }}>
                     Web ops, running a CMS team, and what I learn building web apps with Claude.
                 </p>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center" }}>
+                    <TagLinks tags={tags} label="Browse posts by tag" />
+                    <a href="/feed.xml" className="rd-pop" style={{ fontFamily: MONO_FONT, fontSize: 12, border: "2px solid var(--rd-fg)", borderRadius: 999, padding: "6px 12px", minHeight: 32, display: "inline-flex", alignItems: "center", gap: 6, textDecoration: "none", background: "var(--rd-fg)", color: "var(--rd-bg)" }}>
+                        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="1.5" fill="currentColor" /></svg>
+                        RSS feed
+                    </a>
+                </div>
             </header>
 
             {all.length === 0 ? (
@@ -57,7 +46,7 @@ export default function Blog() {
                         <p style={{ margin: 0, fontSize: 18, lineHeight: 1.6, maxWidth: "48ch" }}>Nothing here yet. In the meantime, roll an idea on the homepage or tell me what you&apos;d like me to write about.</p>
                         <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
                             <Link href="/#ideas" className="rd-pop" style={{ textDecoration: "none", minHeight: 52, display: "inline-flex", alignItems: "center", padding: "0 24px", borderRadius: 999, background: "var(--rd-accent)", color: "var(--rd-on-accent)", fontWeight: 700 }}>Roll an idea</Link>
-                            <Link href="/#contact" className="rd-pop" style={{ textDecoration: "none", minHeight: 52, display: "inline-flex", alignItems: "center", padding: "0 24px", borderRadius: 999, border: "2px solid var(--rd-fg)", fontWeight: 700 }}>Suggest a topic</Link>
+                            <Link href="/contact" className="rd-pop" style={{ textDecoration: "none", minHeight: 52, display: "inline-flex", alignItems: "center", padding: "0 24px", borderRadius: 999, border: "2px solid var(--rd-fg)", fontWeight: 700 }}>Suggest a topic</Link>
                         </div>
                     </div>
                 </section>
@@ -66,7 +55,7 @@ export default function Blog() {
                     {featured && (
                         <Link href={`/blog/${featured.slug}`} className="rd-lift rd-reveal" style={{ textDecoration: "none", border: "2px solid var(--rd-fg)", borderRadius: 28, overflow: "hidden", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", boxShadow: "10px 10px 0 var(--rd-fg)" }}>
                             {featured.image ? (
-                                <Image src={featured.image} alt={featured.imageAlt || ""} width={800} height={560} unoptimized style={{ width: "100%", height: "100%", minHeight: 280, objectFit: "cover", borderRight: "2px solid var(--rd-fg)" }} />
+                                <Image src={featured.image} alt={featured.imageAlt || ""} width={800} height={560} sizes="(max-width: 700px) 100vw, 620px" priority style={{ width: "100%", height: "100%", minHeight: 280, objectFit: "cover", borderRight: "2px solid var(--rd-fg)" }} />
                             ) : (
                                 <div aria-hidden="true" style={{ minHeight: 280, background: "var(--rd-accent)", color: "var(--rd-on-accent)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--rd-display)", fontWeight: 800, fontSize: "clamp(80px, 12vw, 160px)", lineHeight: 1 }}>✦</div>
                             )}
@@ -74,31 +63,11 @@ export default function Blog() {
                                 <span style={{ fontFamily: MONO_FONT, fontSize: 12, textTransform: "uppercase" }}>Latest</span>
                                 <h2 style={{ ...h2Style, fontSize: "clamp(32px, 4vw, 52px)" }}>{featured.title}</h2>
                                 {featured.snippet && <p style={{ margin: 0, fontSize: 18, lineHeight: 1.6 }}>{featured.snippet}</p>}
-                                <Meta post={featured} />
-                                <Tags tags={featured.tags} />
+                                <PostMeta post={featured} />
                             </div>
                         </Link>
                     )}
-
-                    {rest.length > 0 && (
-                        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 28 }}>
-                            {rest.map((post) => (
-                                <Link key={post.slug} href={`/blog/${post.slug}`} className="rd-lift rd-reveal" style={{ textDecoration: "none", border: "2px solid var(--rd-fg)", borderRadius: 24, overflow: "hidden", display: "flex", flexDirection: "column", boxShadow: "8px 8px 0 var(--rd-fg)" }}>
-                                    {post.image ? (
-                                        <Image src={post.image} alt={post.imageAlt || ""} width={600} height={360} unoptimized style={{ width: "100%", height: 200, objectFit: "cover", borderBottom: "2px solid var(--rd-fg)" }} />
-                                    ) : (
-                                        <div aria-hidden="true" style={{ height: 120, background: "var(--rd-accent)", color: "var(--rd-on-accent)", borderBottom: "2px solid var(--rd-fg)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--rd-display)", fontWeight: 800, fontSize: 64 }}>✦</div>
-                                    )}
-                                    <div style={{ padding: 24, display: "flex", flexDirection: "column", gap: 12, flex: 1 }}>
-                                        <h3 style={{ margin: 0, fontFamily: "var(--rd-display)", fontWeight: 800, fontSize: 26, lineHeight: 1.1 }}>{post.title}</h3>
-                                        {post.snippet && <p style={{ margin: 0, lineHeight: 1.6, flex: 1 }}>{post.snippet}</p>}
-                                        <Meta post={post} />
-                                    </div>
-                                </Link>
-                            ))}
-                        </div>
-                    )}
-
+                    {rest.length > 0 && <PostGrid posts={rest} />}
                 </section>
             )}
         </>

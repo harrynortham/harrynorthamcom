@@ -1,14 +1,17 @@
+import type { Metadata } from "next"
+import SiteShell from "@/components/home/SiteShell"
+import NotFoundContent from "@/components/home/NotFoundContent"
+import { siteFontVariables } from "./fonts"
 
-import Link from 'next/link';
+export const metadata: Metadata = { title: "Page not found" }
+
+// Shown for any address that doesn't exist. It sits outside the (site) layout, so it brings its own shell.
 export default function NotFound() {
     return (
-        <div className="mx-auto max-w-7xl px-4 text-center flex-1 flex flex-col justify-center">
-            <div className="intro-text py-8 max-w-2xl">
-                <div className="font-poetsen text-7xl mb-4">404</div>
-                <h1 className="font-poetsen text-4xl mb-4">Not found</h1>
-                <p> <Link href="/">Return home</Link></p>
-
-            </div>
+        <div className={siteFontVariables} style={{ flex: 1, width: "100%" }}>
+            <SiteShell>
+                <NotFoundContent />
+            </SiteShell>
         </div>
     )
 }

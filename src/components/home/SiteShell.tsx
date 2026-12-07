@@ -2,7 +2,8 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import type { CSSProperties } from "react"
+import { useEffect, type CSSProperties } from "react"
+import { OPEN_CONSENT_EVENT } from "@/components/ConsentManager"
 import { socialLinks } from "@/lib/social"
 import { MONO, THEMES, ThemeProvider, useTheme, type ThemeKey } from "./theme"
 import { wrap } from "./styles"
@@ -22,6 +23,13 @@ function Shell({ children }: { children: React.ReactNode }) {
         "--rd-bg": t.bg, "--rd-fg": t.fg, "--rd-accent": t.accent, "--rd-on-accent": t.onAccent,
         "--rd-display": t.display, "--rd-body": t.body,
     } as CSSProperties
+
+    // Share the theme with the whole page (the cookie banner sits outside this wrapper).
+    useEffect(() => {
+        const root = document.documentElement.style
+        Object.entries(vars as Record<string, string>).forEach(([k, v]) => root.setProperty(k, v))
+        root.setProperty("background", t.bg)
+    }, [t]) // eslint-disable-line react-hooks/exhaustive-deps
 
     const pill: CSSProperties = { textDecoration: "none", minHeight: 48, display: "inline-flex", alignItems: "center", padding: "0 22px", borderRadius: 999, border: `2px solid ${t.fg}`, fontWeight: 600 }
 
@@ -63,7 +71,11 @@ function Shell({ children }: { children: React.ReactNode }) {
                     ))}
                     <Link href="/contact" className="rd-pop" style={{ ...pill, background: t.fg, color: t.bg }}>Get in touch</Link>
                 </div>
-                <span style={{ fontFamily: MONO, fontSize: 13 }}>© {new Date().getFullYear()} Harry Northam · this site was built with Claude · theme: {t.label}</span>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", fontFamily: MONO, fontSize: 13 }}>
+                    <span>© {new Date().getFullYear()} Harry Northam · this site was built with Claude · theme: {t.label}</span>
+                    <a href="/feed.xml" style={{ textDecoration: "underline", textUnderlineOffset: 4 }}>RSS</a>
+                    <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))} style={{ textDecoration: "underline", textUnderlineOffset: 4, minHeight: 32 }}>Cookie settings</button>
+                </div>
             </footer>
         </div>
     )

@@ -12,6 +12,8 @@ export const HOME_TITLE = `${NAME} | ${JOB_TITLE} in Gibraltar`
 export const HOME_DESCRIPTION = `${NAME} is ${JOB_TITLE} at ${EMPLOYER.name} in Gibraltar. He runs a CMS team and builds web apps with Claude.`
 export const OG_IMAGE = { url: "/og.png", width: 1200, height: 630, alt: `${NAME}, ${JOB_TITLE} in Gibraltar` }
 export const X_HANDLE = "@harrynortham"
+// Lets feed readers and browsers discover the blog RSS feed from any page.
+export const RSS_ALTERNATE = { "application/rss+xml": [{ url: "/feed.xml", title: `${NAME}: Blog` }] }
 
 const PERSON_ID = `${SITE_URL}/#person`
 const WEBSITE_ID = `${SITE_URL}/#website`
@@ -32,7 +34,7 @@ export function pageMetadata({ title, description, path, image, article, absolut
     return {
         title: absoluteTitle ? { absolute: title } : title,
         description,
-        alternates: { canonical: path },
+        alternates: { canonical: path, types: RSS_ALTERNATE },
         openGraph: {
             type: article ? "article" : "website",
             url: path,
