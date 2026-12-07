@@ -7,7 +7,6 @@ image: /blog/the-last-ten-percent/cover.jpg
 imageAlt: 'A watchmaker''s hands working on an open watch movement with a fine tool'
 imageCredit: 'Matteo Vella'
 imageCreditUrl: https://unsplash.com/photos/fToJybgJ0NQ
-draft: true
 ---
 
 There's a moment in every web project where it *works*. The page loads, the button does the thing, the content is there. It's tempting to call it done.

@@ -7,7 +7,6 @@ image: /blog/what-a-cms-team-actually-does/cover.jpg
 imageAlt: 'A wall of dials, gauges and switches in a control room'
 imageCredit: 'isawred'
 imageCreditUrl: https://unsplash.com/photos/AGQZprOABgQ
-draft: true
 ---
 
 When I tell people I lead a CMS team, the usual reply is "so you update the website?" That's part of it. But the job is bigger and, honestly, more interesting than that.

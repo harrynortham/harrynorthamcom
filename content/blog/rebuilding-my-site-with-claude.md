@@ -7,7 +7,6 @@ image: /blog/rebuilding-my-site-with-claude/cover.jpg
 imageAlt: 'Looking up through a spiral of glowing purple neon triangles'
 imageCredit: 'Sandro Katalina'
 imageCreditUrl: https://unsplash.com/photos/k1bO_VTiZSs
-draft: true
 ---
 
 My old homepage said I was a web developer. It had a greeting, a line about "crafting digital journeys", and a button to a blog with nothing much in it. It wasn't wrong, exactly. It just wasn't me any more.

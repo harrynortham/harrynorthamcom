@@ -7,7 +7,6 @@ image: /blog/why-this-blog-runs-on-markdown/cover.jpg
 imageAlt: 'An orange vintage typewriter on a wooden desk beside a cup of coffee, a notebook and a phone'
 imageCredit: 'Pereanu Sebastian'
 imageCreditUrl: https://unsplash.com/photos/qFH7-yKoxik
-draft: true
 ---
 
 Yes, I see the irony. I lead a CMS team, and when I rebuilt this site, I took the CMS out of my blog.

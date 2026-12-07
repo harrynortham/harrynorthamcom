@@ -7,7 +7,6 @@ image: /blog/small-tools-for-content-teams/cover.jpg
 imageAlt: 'A pegboard wall neatly hung with hand tools'
 imageCredit: 'Anton Savinov'
 imageCreditUrl: https://unsplash.com/photos/lDwKKjlHL2Y
-draft: true
 ---
 
 The most useful software for a content team is often tiny. One screen, one job, built around a task people do every week and quietly dread. Here are five I think every team should have, and all of them are the kind of thing you can now prototype in an afternoon with Claude.

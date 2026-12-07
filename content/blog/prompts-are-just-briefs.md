@@ -7,7 +7,6 @@ image: /blog/prompts-are-just-briefs/cover.jpg
 imageAlt: 'Close-up of a handwritten letter in black ink'
 imageCredit: 'Logan Weaver | @LGNWVR'
 imageCreditUrl: https://unsplash.com/photos/QfQJMlP1v6g
-draft: true
 ---
 
 A lot of advice about "prompt engineering" makes it sound like a secret language. In my experience, it's much more ordinary than that. A good prompt is a good brief.

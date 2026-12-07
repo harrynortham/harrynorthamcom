@@ -7,7 +7,6 @@ image: /blog/i-stopped-calling-myself-a-web-developer/cover.jpg
 imageAlt: 'A street signpost with two blank signs pointing in different directions against a pale sky'
 imageCredit: 'Timothy L Brock'
 imageCreditUrl: https://unsplash.com/photos/79cS66b-Zng
-draft: true
 ---
 
 For a long time, the first line of this site said I was a web developer. My roots are in web development for the iGaming industry, so it felt like the obvious label.

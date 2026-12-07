@@ -7,7 +7,6 @@ image: /blog/how-i-build-web-apps-with-claude/cover.jpg
 imageAlt: 'A hand sketching website wireframes in a spiral notebook'
 imageCredit: 'Kit (formerly ConvertKit)'
 imageCreditUrl: https://unsplash.com/photos/8DTIQ_Klxho
-draft: true
 ---
 
 People ask how I actually work with Claude. It's less magic and more routine than you might expect. Here's the loop.
