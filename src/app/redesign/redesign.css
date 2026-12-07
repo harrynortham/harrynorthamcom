@@ -1,0 +1,23 @@
+/* Shared styles for the /redesign preview pages. Everything is scoped under .rd */
+
+.rd a { color: inherit; }
+
+/* ---------- A · Ask Harry ---------- */
+@keyframes rd-blink { 50% { opacity: 0; } }
+.rd-caret { display: inline-block; width: 10px; height: 1.1em; background: #FF7A3D; vertical-align: -3px; margin-left: 2px; animation: rd-blink 1s steps(1) infinite; }
+.rd-chip:hover { border-color: #FF7A3D !important; }
+.rd-card { transition: transform .2s ease, border-color .2s ease; }
+.rd-card:hover { transform: translateY(-4px); border-color: #FF7A3D !important; }
+.rd-a a:hover { color: #FF7A3D; }
+.rd-ask::placeholder { color: #8C8C88; }
+.rd-ask:focus { outline: none; }
+
+/* ---------- B · Control Room ---------- */
+.rd-tile { transition: transform .2s ease, box-shadow .2s ease; }
+.rd-tile:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15, 23, 42, .08); }
+.rd-adv:hover { background: #2747F5 !important; color: #FFFFFF !important; }
+.rd-b a:hover { color: #2747F5; }
+
+@media (prefers-reduced-motion: reduce) {
+    .rd *, .rd *::before, .rd *::after { animation: none !important; transition: none !important; }
+}

@@ -3,6 +3,7 @@ import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google"
 import { Roboto } from 'next/font/google'
 import Header from "@/components/Header"
 import Footer from "@/components/Footer"
+import SiteChrome from "@/components/SiteChrome"
 import "./globals.css"
 
 const roboto = Roboto({
@@ -14,9 +15,9 @@ const roboto = Roboto({
 export const metadata: Metadata = {
   title: {
     template: `%s | Harry Northam`,
-    default: `Harry Northam | Web Developer in Gibraltar`,
+    default: `Harry Northam | Web Operations Manager in Gibraltar`,
   },
-  description: "An experienced Front End Developer showcasing professional work, technical expertise, and latest projects. Discover my development philosophy, skills, and my journey.",
+  description: "Harry Northam is a Senior Web Operations Manager in Gibraltar. He runs a CMS team at DigitalBeat and builds web apps with Claude.",
   icons: {
     apple: '/apple-touch-icon.png',
     icon: [
@@ -38,9 +39,9 @@ export default function RootLayout({
       <GoogleTagManager gtmId="GTM-KCZFGG4V" />
       <body className={`${roboto.className} flex flex-col min-h-dvh `}>
 
-        <Header />
+        <SiteChrome><Header /></SiteChrome>
         {children}
-        <Footer />
+        <SiteChrome><Footer /></SiteChrome>
       </body>
       <GoogleAnalytics gaId="G-BFZBM0LK5M" />
     </html>
