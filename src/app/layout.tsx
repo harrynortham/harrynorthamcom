@@ -15,9 +15,9 @@ const roboto = Roboto({
 export const metadata: Metadata = {
   title: {
     template: `%s | Harry Northam`,
-    default: `Harry Northam | Web Operations Manager in Gibraltar`,
+    default: `Harry Northam | Head of Web Operations in Gibraltar`,
   },
-  description: "Harry Northam is a Senior Web Operations Manager in Gibraltar. He runs a CMS team at DigitalBeat and builds web apps with Claude.",
+  description: "Harry Northam is Head of Web Operations at DigitalBeat in Gibraltar. He runs a CMS team and builds web apps with Claude.",
   icons: {
     apple: '/apple-touch-icon.png',
     icon: [

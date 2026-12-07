@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Harry Northam",
     short_name: "Harry Northam",
-    description: "Web ops manager in Gibraltar. I run a CMS team by day and build web apps with Claude the rest of the time.",
+    description: "Head of Web Operations in Gibraltar. I run a CMS team by day and build web apps with Claude the rest of the time.",
     start_url: "/",
     display: "standalone",
     background_color: "#0D0B26",

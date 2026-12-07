@@ -16,7 +16,7 @@ It doesn't fit any more, for two reasons.
 
 ## Reason one: the day job changed
 
-I'm Senior Web Operations Manager at DigitalBeat here in Gibraltar, and I lead the CMS team. My job is less about writing a particular page and more about making sure a whole fleet of sites stays fast, accurate and shipping.
+I'm Head of Web Operations at DigitalBeat here in Gibraltar, and I lead the CMS team. My job is less about writing a particular page and more about making sure a whole fleet of sites stays fast, accurate and shipping.
 
 That means thinking about process, priorities, people and quality. Which content goes live when. What breaks if we change this template. How the team gets more done with less friction. It's still web work, just at a different altitude.
 
@@ -35,6 +35,6 @@ The typing moved. The thinking didn't. If anything, I spend more time on the par
 
 ## So what am I?
 
-"Web operations manager who builds things" is clunky, but it's honest. I run the web by day and build for it the rest of the time.
+"Head of Web Operations who still builds things" is a mouthful, but it's honest. I run the web by day and build for it the rest of the time.
 
 The label matters less than the work. But if you're looking at an old bio that still says "web developer", that's why it changed.

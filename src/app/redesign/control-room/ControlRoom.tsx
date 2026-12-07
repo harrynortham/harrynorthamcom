@@ -22,7 +22,7 @@ const mono = "var(--font-plex-mono), monospace"
 
 const copy = {
     now: {
-        kicker: "Senior Web Operations Manager @ DigitalBeat · Gibraltar",
+        kicker: "Head of Web Operations @ DigitalBeat · Gibraltar",
         headline: "I run the web. Claude helps me build it.",
         bio: "I lead the CMS team at DigitalBeat, keeping our sites fast, accurate and always shipping. Outside the day job I build web apps and tools, pairing with Claude: I bring the ideas, the taste and the testing, and Claude does most of the typing.",
         tags: ["Web operations", "CMS team lead", "Web apps", "Built with Claude"],

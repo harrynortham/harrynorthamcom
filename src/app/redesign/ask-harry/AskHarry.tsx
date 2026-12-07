@@ -7,7 +7,7 @@ import { socialLinks } from "../data"
 type Key = "do" | "built" | "claude" | "hire" | "none"
 
 const answers: Record<Key, { q: string; a: string }> = {
-    do: { q: "What do you actually do?", a: "I'm Senior Web Operations Manager at DigitalBeat in Gibraltar. I lead the CMS team that keeps our sites fast, accurate and shipping on time, and I still build for the web every single week." },
+    do: { q: "What do you actually do?", a: "I'm Head of Web Operations at DigitalBeat in Gibraltar. I lead the CMS team that keeps our sites fast, accurate and shipping on time, and I still build for the web every single week." },
     built: { q: "What have you built lately?", a: "Web apps, internal tools and content workflows. I sketch the idea, Claude and I pair on the build, and I spend my time on the bits that need a human: product calls, polish and testing." },
     claude: { q: "Why build with Claude?", a: "Because the job changed. I used to measure my day in lines of code; now I measure it in things shipped. Claude does the typing. I do the taste, the testing and the 'should we even build this?'" },
     hire: { q: "Can we work together?", a: "Always up for a good web problem: CMS headaches, web ops, or an app that really should exist. The contact page is the quickest way to reach me." },
@@ -79,7 +79,7 @@ export default function AskHarry() {
                 <header style={{ padding: "clamp(48px, 8vw, 110px) 0 40px", display: "flex", flexDirection: "column", gap: 24 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: mono, fontSize: 13, color: C.muted }}>
                         <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#3DDC84" }} />
-                        Gibraltar · Senior Web Operations Manager @ DigitalBeat
+                        Gibraltar · Head of Web Operations @ DigitalBeat
                     </div>
                     <h1 style={{ margin: 0, fontFamily: display, fontWeight: 700, fontSize: "clamp(44px, 7vw, 96px)", lineHeight: 0.98, letterSpacing: "-0.03em", maxWidth: "14ch" }}>
                         I used to write the code. <span style={{ color: C.accent }}>Now I direct it.</span>
@@ -133,7 +133,7 @@ export default function AskHarry() {
                     </div>
                     <div style={{ padding: 32, borderRadius: 20, background: C.fg, color: C.bg, display: "flex", flexDirection: "column", gap: 14 }}>
                         <div style={{ fontFamily: mono, fontSize: 13, color: "#B3410E" }}>{"// now"}</div>
-                        <h2 style={{ margin: 0, fontFamily: display, fontSize: 32 }}>Web Ops Manager &amp; builder</h2>
+                        <h2 style={{ margin: 0, fontFamily: display, fontSize: 32 }}>Head of Web Ops &amp; builder</h2>
                         <p style={{ margin: 0, color: C.line2, lineHeight: 1.6 }}>I lead a CMS team by day and ship web apps with Claude the rest of the time. I bring the ideas, the taste and the testing. Claude does most of the typing.</p>
                     </div>
                 </section>

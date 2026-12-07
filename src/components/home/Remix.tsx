@@ -16,7 +16,7 @@ const TAPE_1 = ["Web operations", "CMS team lead", "Web apps", "Built with Claud
 const TAPE_2 = ["idea → prompt → ship →", "less typing, more deciding →", "test it, polish it →"]
 const FACTS: [string, string][] = [
     ["Based", "Gibraltar"],
-    ["Day job", "Senior Web Ops Manager, DigitalBeat"],
+    ["Day job", "Head of Web Operations, DigitalBeat"],
     ["Leads", "The CMS team"],
     ["Builds", "Web apps, with Claude"],
     ["Industry", "iGaming"],
@@ -150,7 +150,7 @@ export default function Remix() {
             <section className="rd-reveal" style={{ ...wrap, paddingTop: 80, paddingBottom: 80, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 48 }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
                     <h2 style={h2Style}>The short version</h2>
-                    <p style={{ margin: 0, fontSize: 18, lineHeight: 1.65 }}>My roots are in web development for the iGaming industry. Today I&apos;m Senior Web Operations Manager at DigitalBeat, where I run the CMS team that keeps a fleet of sites fast, accurate and always shipping.</p>
+                    <p style={{ margin: 0, fontSize: 18, lineHeight: 1.65 }}>My roots are in web development for the iGaming industry. Today I&apos;m Head of Web Operations at DigitalBeat, where I run the CMS team that keeps a fleet of sites fast, accurate and always shipping.</p>
                     <p style={{ margin: 0, fontSize: 18, lineHeight: 1.65 }}>I still build for the web, only now I bring the ideas, the taste and the testing, and Claude does most of the typing. Turns out that&apos;s a lot more fun.</p>
                 </div>
                 <dl style={{ margin: 0, display: "flex", flexDirection: "column", borderTop: `2px solid ${t.fg}` }}>
