@@ -4,6 +4,8 @@ import Image from "next/image"
 import { notFound } from "next/navigation"
 import { wrap, MONO_FONT } from "@/components/home/styles"
 import { formatDate, getAllPosts, getPost, renderMarkdown } from "@/lib/blog"
+import { blogPostingSchema, pageMetadata } from "@/lib/seo"
+import JsonLd from "@/components/JsonLd"
 
 type PageProps = { params: Promise<{ slug: string }> }
 
@@ -16,11 +18,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const post = getPost((await params).slug)
     if (!post) return { title: "Post not found" }
-    return {
+    return pageMetadata({
         title: post.title,
         description: post.description,
-        openGraph: post.image ? { images: [post.image] } : undefined,
-    }
+        path: `/blog/${post.slug}`,
+        image: post.image ? { url: post.image, alt: post.imageAlt || post.title } : undefined,
+        article: { publishedTime: post.date, tags: post.tags },
+    })
 }
 
 export default async function BlogPost({ params }: PageProps) {
@@ -34,6 +38,7 @@ export default async function BlogPost({ params }: PageProps) {
 
     return (
         <article>
+            <JsonLd data={blogPostingSchema(post)} />
             <div className="rd-progress" aria-hidden="true" />
             <header style={{ ...wrap, maxWidth: 960, paddingTop: "clamp(24px, 5vw, 56px)", paddingBottom: 40, display: "flex", flexDirection: "column", gap: 24 }}>
                 <Link href="/blog" style={{ fontFamily: MONO_FONT, fontSize: 14, alignSelf: "flex-start" }}>← All posts</Link>

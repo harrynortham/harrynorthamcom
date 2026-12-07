@@ -1,13 +1,14 @@
-import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import Link from "next/link"
 import DropTitle from "@/components/home/DropTitle"
 import { wrap, h2Style, MONO_FONT } from "@/components/home/styles"
 import { projects } from "@/lib/projects"
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
     title: "Projects",
     description: "Web apps, CMS tools and experiments Harry Northam is building with Claude.",
-}
+    path: "/projects",
+})
 
 const STATUS_STYLE: Record<string, React.CSSProperties> = {
     Live: { background: "var(--rd-accent)", color: "var(--rd-on-accent)" },

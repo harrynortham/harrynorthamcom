@@ -1,14 +1,15 @@
-import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import Link from "next/link"
 import Image from "next/image"
 import DropTitle from "@/components/home/DropTitle"
 import { wrap, h2Style, MONO_FONT } from "@/components/home/styles"
 import { formatDate, getAllPosts, type Post } from "@/lib/blog"
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
     title: "Blog",
     description: "Notes from Harry Northam on web operations, running a CMS team, and building web apps with Claude.",
-}
+    path: "/blog",
+})
 
 function Meta({ post }: { post: Post }) {
     return (

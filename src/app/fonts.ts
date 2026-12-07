@@ -14,5 +14,6 @@ const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["500"], variable: 
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], weight: ["500", "800"], variable: "--font-bricolage", display: "swap" })
 const spaceMono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-space-mono", display: "swap" })
 
-// CSS variables for the new homepage and the /redesign previews.
-export const fontVariables = [inter, spaceGrotesk, jetbrains, plexMono, bricolage, spaceMono].map((f) => f.variable).join(" ")
+// CSS variables. The main site uses three families; the /redesign previews use all six.
+export const siteFontVariables = [inter, bricolage, spaceMono].map((f) => f.variable).join(" ")
+export const previewFontVariables = [inter, spaceGrotesk, jetbrains, plexMono, bricolage, spaceMono].map((f) => f.variable).join(" ")

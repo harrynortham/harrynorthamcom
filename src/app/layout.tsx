@@ -4,6 +4,7 @@ import { Roboto } from 'next/font/google'
 import Header from "@/components/Header"
 import Footer from "@/components/Footer"
 import SiteChrome from "@/components/SiteChrome"
+import { HOME_DESCRIPTION, HOME_TITLE, NAME, OG_IMAGE, SITE_URL, X_HANDLE } from "@/lib/seo"
 import "./globals.css"
 
 const roboto = Roboto({
@@ -13,11 +14,17 @@ const roboto = Roboto({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    template: `%s | Harry Northam`,
-    default: `Harry Northam | Head of Web Operations in Gibraltar`,
+    template: `%s | ${NAME}`,
+    default: HOME_TITLE,
   },
-  description: "Harry Northam is Head of Web Operations at DigitalBeat in Gibraltar. He runs a CMS team and builds web apps with Claude.",
+  description: HOME_DESCRIPTION,
+  applicationName: NAME,
+  authors: [{ name: NAME, url: SITE_URL }],
+  creator: NAME,
+  openGraph: { type: "website", siteName: NAME, locale: "en_GB", images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", creator: X_HANDLE, site: X_HANDLE, images: [OG_IMAGE.url] },
   icons: {
     apple: '/apple-touch-icon.png',
     icon: [
@@ -35,7 +42,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-GB">
       <GoogleTagManager gtmId="GTM-KCZFGG4V" />
       <body className={`${roboto.className} flex flex-col min-h-dvh `}>
 

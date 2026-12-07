@@ -1,12 +1,13 @@
-import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
 import DropTitle from "@/components/home/DropTitle"
 import ContactExperience from "@/components/home/ContactExperience"
 import { wrap, MONO_FONT } from "@/components/home/styles"
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
     title: "Contact",
     description: "Get in touch with Harry Northam about CMS, web operations or a web app that should exist. Or just say hello.",
-}
+    path: "/contact",
+})
 
 export default function Contact() {
     return (
